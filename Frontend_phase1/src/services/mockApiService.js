@@ -7,20 +7,23 @@ const mockUsers = [
     id: '1',
     username: 'admin',
     email: 'admin@school.com',
+    name: 'Admin User',
     fullName: 'Admin User',
     role: 'admin'
   },
   {
     id: '2',
-    username: 'staff1',
-    email: 'staff1@school.com',
+    username: 'staff',
+    email: 'staff@school.com',
+    name: 'Staff Member',
     fullName: 'Staff Member',
     role: 'staff'
   },
   {
     id: '3',
-    username: 'student1',
-    email: 'student1@school.com',
+    username: 'student',
+    email: 'student@school.com',
+    name: 'John Doe',
     fullName: 'John Doe',
     role: 'student',
     studentId: 'STU001'
@@ -29,6 +32,7 @@ const mockUsers = [
     id: '4',
     username: 'student2',
     email: 'student2@school.com',
+    name: 'Jane Smith',
     fullName: 'Jane Smith',
     role: 'student',
     studentId: 'STU002'
@@ -93,9 +97,10 @@ const mockRequests = [
     _id: '1',
     student: {
       _id: '3',
-      username: 'student1',
+      username: 'student',
       fullName: 'John Doe',
-      email: 'student1@school.com'
+      name: 'John Doe',
+      email: 'student@school.com'
     },
     equipment: {
       _id: '1',
@@ -115,6 +120,7 @@ const mockRequests = [
       _id: '4',
       username: 'student2',
       fullName: 'Jane Smith',
+      name: 'Jane Smith',
       email: 'student2@school.com'
     },
     equipment: {
@@ -129,8 +135,9 @@ const mockRequests = [
     purpose: 'Class presentation',
     approvedBy: {
       _id: '2',
-      username: 'staff1',
-      fullName: 'Staff Member'
+      username: 'staff',
+      fullName: 'Staff Member',
+      name: 'Staff Member'
     },
     createdAt: '2024-11-03T09:00:00.000Z'
   }
@@ -138,10 +145,10 @@ const mockRequests = [
 
 // Test credentials
 const testCredentials = {
-  'admin': 'admin123',
-  'staff1': 'staff123',
-  'student1': 'student123',
-  'student2': 'student123'
+  'admin': 'password',
+  'staff': 'password',
+  'student': 'password',
+  'student2': 'password'
 };
 
 // Helper function to simulate API delay
@@ -377,8 +384,9 @@ const mockApiService = {
     request.status = 'Approved';
     request.approvedBy = {
       _id: '2',
-      username: 'staff1',
-      fullName: 'Staff Member'
+      username: 'staff',
+      fullName: 'Staff Member',
+      name: 'Staff Member'
     };
     
     return request;
